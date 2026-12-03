@@ -7,6 +7,11 @@ import * as Sentry from "@sentry/nextjs";
 Sentry.init({
   dsn: "https://144c1ace488ae7a2c8ebf5b77c3d791f@o4512529744658432.ingest.us.sentry.io/4512529754292224",
 
+  // CEFSharp-based link scanners can reject with this host-bridge message.
+  ignoreErrors: [
+    /Object Not Found Matching Id:\d+, MethodName:update, ParamCount:\d+/,
+  ],
+
   // Add optional integrations for additional features
   integrations: [Sentry.replayIntegration()],
 
