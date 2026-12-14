@@ -34,8 +34,8 @@ function DashboardArtwork({ variant = "overview" }: { variant?: string }) {
     <div className={`dashboard-art dashboard-art--${variant}`} aria-hidden="true">
       <div className="dashboard-art__chrome">
         <span className="dashboard-art__mark">I</span>
-        <span>IMAHA / INSIGHTS</span>
-        <span className="dashboard-art__live"><i /> LIVE DATA</span>
+        <span>MAHA7 / INSIGHTS</span>
+        <span className="dashboard-art__live"><i /> SAMPLE DASHBOARD</span>
       </div>
       <div className="dashboard-art__content">
         <div className="dashboard-art__rail"><i /><i /><i /><i /></div>
@@ -65,6 +65,7 @@ function DashboardArtwork({ variant = "overview" }: { variant?: string }) {
 }
 
 function ProjectArtwork({ id, title, client, skill }: { id: number; title: string; client: string; skill: string }) {
+  const isGiftCard = /gift card/i.test(title);
   const chartHeights = [
     [35, 54, 42, 69, 58, 84, 70, 96],
     [72, 48, 86, 61, 93, 52, 76, 64],
@@ -85,7 +86,9 @@ function ProjectArtwork({ id, title, client, skill }: { id: number; title: strin
             <div className="project-artwork__heading"><i /><i /><i /></div>
             <span className="project-artwork__label">{skill}</span>
             <strong>{title}</strong>
-            {id % 6 === 0 || id % 6 === 1 ? (
+            {isGiftCard ? (
+              <div className="project-artwork__gift"><span>GIFT</span><strong>THANK<br />YOU</strong><i /></div>
+            ) : id % 6 === 0 || id % 6 === 1 ? (
               <>
                 <div className="project-artwork__stats"><i /><i /><i /></div>
                 <div className="project-artwork__chart">
@@ -96,8 +99,6 @@ function ProjectArtwork({ id, title, client, skill }: { id: number; title: strin
               <div className="project-artwork__kanban">
                 {[0, 1, 2].map((column) => <div key={column}><i /><i /><i /></div>)}
               </div>
-            ) : id % 6 === 3 ? (
-              <div className="project-artwork__gift"><span>GIFT</span><strong>THANK<br />YOU</strong><i /></div>
             ) : id % 6 === 4 ? (
               <div className="project-artwork__mobile">
                 <i /><b /><span /><span /><span />
@@ -510,28 +511,28 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
       id: 1,
       title: "Common Process Monitoring Dashboard",
       client: "PT. Sazanka Henig Solusi",
-      period: "Okt 2025–Mar 2026",
+      period: "Oct 2025–Mar 2026",
       relation: "Related with PT. Sazanka Henig Solusi",
-      description: "Implement and develop the requirement of DCM Division into visualization data dashboard based.",
+      description: "Translated DCM Division requirements into a MotionBoard dashboard for common-process monitoring, bringing operational data into a shared view.",
       skills: ["Business Intelligence (BI)", "MotionBoard"],
     },
     {
       id: 2,
-      title: "Budget Preparation and Standard Using Analysis Manufacture Cost Budget",
+      title: "Manufacturing Cost Budget Preparation and Standards Analysis",
       client: "PT. Sazanka Henig Solusi",
-      period: "Mar 2025–Okt 2025",
+      period: "Mar 2025–Oct 2025",
       relation: "Related with PT. Sazanka Henig Solusi",
-      description: "Implement and develop the requirement of Finance Division into visualization data dashboard based.",
+      description: "Developed a Board planning and analysis solution for Finance, supporting budget preparation and manufacturing-cost review.",
       skills: ["Board", "Board International"],
     },
     {
       id: 3,
       title: "Dashboard Visualization",
       client: "PT. Sazanka Henig Solusi",
-      period: "Okt 2023–Mar 2025",
+      period: "Oct 2023–Mar 2025",
       relation: "Related with PT. Sazanka Henig Solusi",
       description:
-        "Designing data visualization displays in the form of more than 9 dashboards; translating initial requirements from end users into project solutions; troubleshooting and resolving bugs on the visualization dashboard.",
+        "Delivered more than 9 MotionBoard dashboards, translating end-user requirements into data visualizations and resolving issues throughout implementation.",
       skills: ["MotionBoard", "InfluxQL"],
     },
     {
@@ -540,7 +541,7 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
       client: "Ogloba Ltd.",
       period: "Nov 2022–Jul 2023",
       relation: "Related with Ogloba Ltd.",
-      description: "Design and code new layout e-Gift Card for web app; troubleshoot and resolve client bugs.",
+      description: "Redesigned the Carrefour e-gift card experience for Ogloba’s web portal using TypeScript and REST APIs, resolving client-reported issues through delivery.",
       skills: ["TypeScript", "REST APIs"],
     },
     {
@@ -549,7 +550,7 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
       client: "Ogloba Ltd.",
       period: "Nov 2022–Jul 2023",
       relation: "Related with Ogloba Ltd.",
-      description: "Design and code new layout e-Gift Card for web app; troubleshoot and resolve client bugs.",
+      description: "Delivered e-gift card web-app layout updates and client bug fixes, extending Ogloba’s digital gifting experience.",
       skills: ["TypeScript", "REST APIs"],
     },
     {
@@ -558,7 +559,7 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
       client: "Ogloba Ltd.",
       period: "Nov 2022–Jul 2023",
       relation: "Related with Ogloba Ltd.",
-      description: "Design and code new layout e-Gift Card for mobile app; troubleshoot and resolve client bugs.",
+      description: "Built and refined the Emrys eGift Card mobile experience with React Native and TypeScript, including client-requested fixes.",
       skills: ["React Native", "TypeScript"],
     },
     {
@@ -572,7 +573,7 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
     },
     {
       id: 8,
-      title: "CRPRO NFT Stacking",
+      title: "CRPRO NFT Staking",
       client: "PT. Zegen Solusi Mandiri",
       period: "Jun 2022–Nov 2022",
       relation: "Related with PT. Zegen Solusi Mandiri",
@@ -599,16 +600,16 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
     },
     {
       id: 11,
-      title: "SiAkar (Absensi Online)",
+      title: "SiAkar (Online Attendance)",
       client: "PT. Tiga Ruang Imaji",
-      period: "Agu 2021–Sep 2021",
+      period: "Aug 2021–Sep 2021",
       relation: "Related with PT. Tiga Ruang Imaji",
       description: "Developed Employee Absence Apps Web Based using Vue.js & Laravel.",
       skills: ["REST APIs", "Agile Methodologies"],
     },
     {
       id: 12,
-      title: "Wakprint (Marketplace Jasa Percetakan)",
+      title: "Wakprint (Printing Services Marketplace)",
       client: "Universitas Mikroskil",
       period: "Nov 2019–Feb 2021",
       relation: "Related with Universitas Mikroskil",
@@ -622,12 +623,12 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
       number: "01",
       name: "i-CashFlow",
       label: "FINANCE OPERATIONS",
-      title: "One stop solution application for managing every outcome.",
+      title: "One place to track cash flow and manage every expense.",
       description:
-        "A practical command center for keeping cash movement, business outcomes, and the decisions around them visible in one place.",
+        "A practical command center for tracking cash flow, managing expenses, and keeping financial decisions visible in one place.",
       url: "https://icashflow.ai.studio",
       visual: "cashflow",
-      highlights: ["Cash visibility", "Outcome tracking"],
+      highlights: ["Cash visibility", "Expense tracking"],
     },
     {
       number: "02",
@@ -697,19 +698,19 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
         "Develop marketing and communication materials together with Sales team (e.g., sales presentation slides, product information).",
         "Conduct product demos and presentations.",
         "Support principal, partner, and customer in all sales and project stages.",
-        "Skills: REST APIs, Web Application Development, +4 keahlian",
+        "Skills: REST APIs, Web Application Development, +4 skills",
       ],
     },
     {
       role: "Product Owner",
       company: "Man Barista Coffee",
       period: "Nov 2024 - Jan 2026",
-      description: "Managed product and sales for Man Barista Coffee and led product launches.",
+      description: "Held a concurrent product role focused on product, sales, and launches for Man Barista Coffee.",
       details: [
-        "Manage and sale date seed coffee best choice.",
-        "Led product launches such as 'Man Barista Coffee 25gr' and 'Kopi Biji Kurma 25gr' including packaging and thumbnails.",
+        "Managed sales of date-seed coffee products.",
+        "Led launches for 'Man Barista Coffee 25gr' and 'Date Seed Coffee 25gr', including packaging and product thumbnails.",
         "Responsible for product management, sales strategy, and day-to-day operations.",
-        "Skills: Manajemen Produk, Manajemen, +3 keahlian",
+        "Skills: Product Management, Sales, +3 skills",
       ],
     },
     {
@@ -723,7 +724,7 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
         "Collaborating with colleagues and stakeholders to ensure optimal user experience.",
         "Working with Back-End Developers to ensure all pages work per briefs.",
         "Modifying existing page designs and content for improved client and user benefits.",
-        "Skills: JavaScript, REST APIs, +15 keahlian",
+        "Skills: JavaScript, REST APIs, +15 skills",
       ],
     },
     {
@@ -737,7 +738,7 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
         "Collaborating with colleagues and stakeholders to ensure optimal user experience.",
         "Working with Back-End Developers to ensure all pages work per briefs.",
         "Modifying existing page designs and content for improved client and user benefits.",
-        "Skills: REST APIs, GitHub, +10 keahlian",
+        "Skills: REST APIs, GitHub, +10 skills",
       ],
     },
     {
@@ -751,7 +752,7 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
         "Collaborating with back-end developers to integrate UI components with APIs and databases.",
         "Debugging errors and optimizing performance of web applications.",
         "Creating high-quality, scalable, and reusable code.",
-        "Skills: JavaScript, REST APIs, +5 keahlian",
+        "Skills: JavaScript, REST APIs, +5 skills",
       ],
     },
     {
@@ -765,7 +766,7 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
         "Building appealing front-end applications and managing databases.",
         "Writing effective APIs and ensuring software responsiveness.",
         "Conducting troubleshooting and upgrading software performance.",
-        "Skills: JavaScript, REST APIs, +7 keahlian",
+        "Skills: JavaScript, REST APIs, +7 skills",
       ],
     },
     {
@@ -789,17 +790,17 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
         "Worked with APIs and outside data sources.",
         "Performed unit testing for code reliability.",
         "Continuously discovered and integrated new technologies.",
-        "Skills: REST APIs, Kotlin, +5 keahlian",
+        "Skills: REST APIs, Kotlin, +5 skills",
       ],
     },
     {
-      role: "Program Kreativitas Mahasiswa",
+      role: "Student Creativity Program",
       company: "Kemenristek / BRIN RI",
       period: "Oct 2018 - Jan 2019",
       description: "Participated in the student creativity program contributing to research and project development.",
       details: [
         "Involved in collaborative student research and project development efforts.",
-        "Skills: JavaScript, REST APIs, +8 keahlian",
+        "Skills: JavaScript, REST APIs, +8 skills",
       ],
     },
   ];
@@ -981,7 +982,7 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
               transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
             >
               <DashboardArtwork />
-              <div className="hero-stat hero-stat--hours"><strong>6+</strong><span>Years of<br />experience</span></div>
+              <div className="hero-stat hero-stat--hours"><strong>8+</strong><span>Years of<br />experience</span></div>
               <div className="hero-stat hero-stat--projects"><strong>12+</strong><span>Featured<br />projects</span></div>
               <div className="hero-stat hero-stat--clients"><strong>5</strong><span>Trusted<br />clients</span></div>
               <div className="hero-visual-caption"><span /> Turning data into direction</div>
@@ -1031,7 +1032,7 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
                   transition={{ duration: 0.42, ease: "easeOut" }}
                 >
                   <h3>Hi, I&apos;m Ilham.</h3>
-                  <p className="text-lg font-medium">I&apos;m a software engineer with 6+ years of experience building web and mobile applications, enterprise dashboards, and data visualizations that solve real business challenges.</p>
+                  <p className="text-lg font-medium">I&apos;m a software engineer with 8+ years of experience building web and mobile applications, enterprise dashboards, and data visualizations that solve real business challenges.</p>
                   <p className="text-lg font-medium">I hold a Bachelor of Computer Science from Mikroskil University with Magna Cum Laude honors. I combine frontend design, backend architecture, mobile development, and BI to deliver useful products for manufacturing, finance, and enterprise teams.</p>
                 </motion.article>
                 <motion.article
@@ -1510,7 +1511,7 @@ export default function Home({ heroHeading }: { heroHeading: ReactNode }) {
             </div>
           </motion.div>
         </section>
-        <DeferredSections />
+        <DeferredSections showNews={false} />
       </main>
 
       <footer className="border-t border-[var(--surface-border)] mt-12 bg-[var(--surface)]/90">

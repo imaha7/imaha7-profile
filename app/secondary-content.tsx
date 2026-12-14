@@ -133,7 +133,7 @@ const initialSongs: Song[] = [
   { id: 13, title: "Happier", artist: "Marshmello & Bastille", spotifyId: "2dpaYNEQHiRxtZbfNsse99", previewUrl: "https://p.scdn.co/mp3-preview/c5a5b5e5d5c5a5b5e5d5c5a5b5e5d5c5a5b5e5d5c", duration: "3:34" },
 ];
 
-export default function SecondaryContent() {
+export default function SecondaryContent({ showNews = true }: { showNews?: boolean }) {
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loadingNews, setLoadingNews] = useState(false);
   const [newsError, setNewsError] = useState<string | null>(null);
@@ -224,7 +224,7 @@ export default function SecondaryContent() {
   useEffect(() => {
     const newsSection = newsSectionRef.current;
     const musicSection = musicSectionRef.current;
-    if (!newsSection || !musicSection) return;
+    if (!musicSection) return;
 
     const loadNews = () => {
       if (newsLoadStarted.current) return;
@@ -234,21 +234,25 @@ export default function SecondaryContent() {
 
     if (typeof IntersectionObserver === "undefined") {
       const timer = window.setTimeout(() => {
-        loadNews();
+        if (showNews) loadNews();
         spotifyTracksLoadStarted.current = true;
         void fetchSpotifyTracks();
       }, 0);
       return () => window.clearTimeout(timer);
     }
 
-    const newsObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        loadNews();
-        newsObserver.disconnect();
-      },
-      { rootMargin: "300px 0px" }
-    );
+    let newsObserver: IntersectionObserver | null = null;
+    if (showNews && newsSection) {
+      newsObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          loadNews();
+          newsObserver?.disconnect();
+        },
+        { rootMargin: "300px 0px" }
+      );
+      newsObserver.observe(newsSection);
+    }
     const musicObserver = new IntersectionObserver(
       ([entry]) => {
         setPlayerVisible(entry.isIntersecting);
@@ -259,13 +263,12 @@ export default function SecondaryContent() {
       { rootMargin: "-20% 0px -70% 0px" }
     );
 
-    newsObserver.observe(newsSection);
     musicObserver.observe(musicSection);
     return () => {
-      newsObserver.disconnect();
+      newsObserver?.disconnect();
       musicObserver.disconnect();
     };
-  }, []);
+  }, [showNews]);
 
   const handleSelectSong = async (songId: number) => {
     setActiveSongId(songId);
@@ -384,6 +387,7 @@ export default function SecondaryContent() {
 
   return (
     <>
+      {showNews && (
       <section id="news" ref={newsSectionRef} className="min-h-[500px] bg-[var(--surface)] px-4 py-20">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center justify-between">
@@ -440,6 +444,7 @@ export default function SecondaryContent() {
           </div>
         </div>
       </section>
+      )}
       <section id="music" ref={musicSectionRef} className="min-h-[480px] px-4 py-20">
         <div className="mx-auto max-w-6xl">
           <div className="rounded-[2rem] border border-[var(--surface-border)] bg-[var(--surface)] p-8 shadow-[0_30px_70px_-40px_rgba(15,23,42,0.75)] backdrop-blur-xl">
